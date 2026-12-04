@@ -1,49 +1,36 @@
-\documentclass[a4paper,addpoints]{article}
-\usepackage[italian]{babel}
-\usepackage{amsfonts,amssymb,amsmath, amsthm}
-\usepackage{xcolor}
-\usepackage{pgf,tikz,pgfplots}
-\pgfplotsset{compat=1.15}
-\usepgfplotslibrary{fillbetween}
-\usepackage{mathrsfs}
-\usetikzlibrary{arrows}
-\usetikzlibrary{calc}
-\usepackage{tabu}
-\usepackage{adjustbox}
-
+\documentclass[border=12pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{tikz}
-\usetikzlibrary {shapes , arrows , fit , calc, positioning}
-\tikzset{box/.style={draw, rectangle, rounded corners, thick, node distance =7 em, text width =6 em, text centered, minimum height =2.5 em}}
-\tikzset{line/.style={draw, thick, -latex'}}
+\usetikzlibrary{shapes.multipart,positioning,arrows.meta,calc}
 
-% stile delle classi UML (solo TikZ, nessun pacchetto aggiuntivo)
+% Stile UML delle classi: nome / attributi / metodi
 \tikzset{
   classe/.style={rectangle split, rectangle split parts=3, draw, thick, fill=white,
-                 text width=4.6cm, align=left, font=\small,
-                 rectangle split part fill={gray!15,white,white}},
+                 text width=4.8cm, align=left, font=\small, inner sep=4pt,
+                 rectangle split part fill={gray!20,white,white}},
   rel/.style={thick},
-  molt/.style={font=\scriptsize, fill=white, inner sep=1pt}
+  molt/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  nomerel/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}
 }
 \newcommand{\nome}[1]{\hfil\textbf{#1}\hfil}
 
+\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{document}
-
-\begin{center}
-\begin{adjustbox}{max width=\textwidth, max height=0.95\textheight}
 \begin{tikzpicture}
 
   % ---------- classi ----------
-  \node[classe] (Amministratore) at (0,9) {
+  \node[classe] (Amministratore) at (0,10) {
     \nome{Amministratore}
     \nodepart{second}\strut
     \nodepart{third}
-    + gestisciUtenti()  \\
-    + gestisciVeicoli()  \\
-    + gestisciCategorie()  \\
-    + gestisciScadenze() 
+    + gestisciUtenti() : void \\
+    + gestisciVeicoli() : void \\
+    + gestisciCategorie() : void \\
+    + gestisciScadenze() : void
   };
 
-  \node[classe] (Utente) at (0,2) {
+  \node[classe] (Utente) at (0,3) {
     \nome{Utente}
     \nodepart{second}
     - idUtente : int \\
@@ -55,7 +42,7 @@
     + login() : boolean
   };
 
-  \node[classe] (Veicolo) at (8,2) {
+  \node[classe] (Veicolo) at (9,3) {
     \nome{Veicolo}
     \nodepart{second}
     - idVeicolo : int \\
@@ -67,7 +54,17 @@
     + calcolaSpeseTotali() : double
   };
 
-  \node[classe] (Manutenzione) at (16,9) {
+  \node[classe] (Documento) at (9,11) {
+    \nome{Documento}
+    \nodepart{second}
+    - idDocumento : int \\
+    - nomeFile : String \\
+    - tipo : String \\
+    - dataCaricamento : Date
+    \nodepart{third}\strut
+  };
+
+  \node[classe] (Manutenzione) at (18,11) {
     \nome{Manutenzione}
     \nodepart{second}
     - idManutenzione : int \\
@@ -78,7 +75,7 @@
     \nodepart{third}\strut
   };
 
-  \node[classe] (Categoria) at (16,16) {
+  \node[classe] (Categoria) at (18,18) {
     \nome{CategoriaManutenzione}
     \nodepart{second}
     - idCategoria : int \\
@@ -86,17 +83,27 @@
     \nodepart{third}\strut
   };
 
-  \node[classe] (Documento) at (8,9) {
-    \nome{Documento}
+  \node[classe] (Scadenza) at (18,2) {
+    \nome{Scadenza}
     \nodepart{second}
-    - idDocumento : int \\
-    - nomeFile : String \\
+    - idScadenza : int \\
     - tipo : String \\
-    - dataCaricamento : Date
+    - dataScadenza : Date \\
+    - stato : String
     \nodepart{third}\strut
   };
 
-  \node[classe] (Rifornimento) at (8,-6) {
+  \node[classe] (Promemoria) at (18,-6) {
+    \nome{Promemoria}
+    \nodepart{second}
+    - idPromemoria : int \\
+    - dataNotifica : Date \\
+    - messaggio : String \\
+    - inviato : boolean
+    \nodepart{third}\strut
+  };
+
+  \node[classe] (Rifornimento) at (9,-6) {
     \nome{Rifornimento}
     \nodepart{second}
     - idRifornimento : int \\
@@ -107,80 +114,74 @@
     \nodepart{third}\strut
   };
 
-  \node[classe] (Scadenza) at (16,0) {
-    \nome{Scadenza}
+  \node[classe] (Pneumatico) at (0,-6) {
+    \nome{Pneumatico}
     \nodepart{second}
-    - idScadenza : int \\
+    - idPneumatico : int \\
     - tipo : String \\
-    - dataScadenza : Date \\
+    - dataMontaggio : Date \\
+    - chilometraggioMontaggio : int \\
     - stato : String
     \nodepart{third}\strut
   };
 
-  \node[classe] (Promemoria) at (16,-7) {
-    \nome{Promemoria}
-    \nodepart{second}
-    - idPromemoria : int \\
-    - dataNotifica : Date \\
-    - messaggio : String \\
-    - inviato : boolean
-    \nodepart{third}\strut
-  };
-
   % ---------- relazioni ----------
-  % ereditariet\`a
-  \draw[rel, -open triangle 60] (Amministratore.south) -- (Utente.north);
+  % ereditarieta: Amministratore e' un Utente
+  \draw[rel, -{Triangle[open, length=3mm, width=3mm]}] (Amministratore.south) -- (Utente.north);
 
   % Utente - Veicolo
   \draw[rel] (Utente.east) -- (Veicolo.west)
     node[molt, near start, above] {1}
     node[molt, near end, above] {0..*}
-    node[midway, above, font=\scriptsize] {possiede};
-
-  % Veicolo - Manutenzione
-  \draw[rel] (Veicolo.north east) -- (Manutenzione.south west)
-    node[molt, near start, above left] {1}
-    node[molt, near end, below right] {0..*}
-    node[midway, above, sloped, font=\scriptsize] {ha};
-
-  % Veicolo - Scadenza
-  \draw[rel] (Veicolo.east) -- (Scadenza.west)
-    node[molt, near start, above] {1}
-    node[molt, near end, above] {0..*}
-    node[midway, above, sloped, font=\scriptsize] {ha};
-
-  % Veicolo - Rifornimento
-  \draw[rel] (Veicolo.south) -- (Rifornimento.north)
-    node[molt, near start, right] {1}
-    node[molt, near end, right] {0..*}
-    node[midway, right, font=\scriptsize] {ha};
+    node[nomerel, midway, above] {possiede};
 
   % Veicolo - Documento
   \draw[rel] (Veicolo.north) -- (Documento.south)
     node[molt, near start, right] {1}
     node[molt, near end, right] {0..*}
-    node[midway, right, font=\scriptsize] {allega};
+    node[nomerel, midway, right] {allega};
+
+  % Veicolo - Manutenzione
+  \draw[rel] (Veicolo.north east) -- (Manutenzione.south west)
+    node[molt, near start, above left] {1}
+    node[molt, near end, below right] {0..*}
+    node[nomerel, midway, above, sloped] {ha};
+
+  % Veicolo - Scadenza
+  \draw[rel] (Veicolo.east) -- (Scadenza.west)
+    node[molt, near start, above] {1}
+    node[molt, near end, above] {0..*}
+    node[nomerel, midway, above] {ha};
+
+  % Veicolo - Rifornimento
+  \draw[rel] (Veicolo.south) -- (Rifornimento.north)
+    node[molt, near start, right] {1}
+    node[molt, near end, right] {0..*}
+    node[nomerel, midway, right] {ha};
+
+  % Veicolo - Pneumatico
+  \draw[rel] (Veicolo.south west) -- (Pneumatico.north east)
+    node[molt, near start, above left] {1}
+    node[molt, near end, above left] {0..*}
+    node[nomerel, midway, above, sloped] {monta};
 
   % Manutenzione - Documento
   \draw[rel] (Manutenzione.west) -- (Documento.east)
     node[molt, near start, above] {0..1}
     node[molt, near end, above] {0..*}
-    node[midway, below, font=\scriptsize] {allega};
+    node[nomerel, midway, below] {allega};
 
   % Manutenzione - Categoria
   \draw[rel] (Manutenzione.north) -- (Categoria.south)
     node[molt, near start, right] {0..*}
     node[molt, near end, right] {1}
-    node[midway, right, font=\scriptsize] {appartiene a};
+    node[nomerel, midway, right] {appartiene a};
 
   % Scadenza - Promemoria
   \draw[rel] (Scadenza.south) -- (Promemoria.north)
     node[molt, near start, right] {1}
     node[molt, near end, right] {0..*}
-    node[midway, right, font=\scriptsize] {genera};
+    node[nomerel, midway, right] {genera};
 
 \end{tikzpicture}
-\end{adjustbox}
-\end{center}
-
 \end{document}

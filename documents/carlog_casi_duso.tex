@@ -1,88 +1,86 @@
-\documentclass[a4paper,addpoints]{article}
-\usepackage[italian]{babel}
-\usepackage{amsfonts,amssymb,amsmath, amsthm}
-\usepackage{xcolor}
-\usepackage{pgf,tikz,pgfplots}
-\pgfplotsset{compat=1.15}
-\usepgfplotslibrary{fillbetween}
-\usepackage{mathrsfs}
-\usetikzlibrary{arrows}
-\usetikzlibrary{calc}
-\usepackage{tabu}
-\usepackage{adjustbox}
-
+\documentclass[border=12pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{tikz}
-\usetikzlibrary {shapes , arrows , fit , calc, positioning}
-\tikzset{box/.style={draw, rectangle, rounded corners, thick, node distance =7 em, text width =6 em, text centered, minimum height =2.5 em}}
-\tikzset{line/.style={draw, thick, -latex'}}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit}
 
-\usepackage{tikz-uml}
-\tikzumlset{actor below=0.4cm, fill usecase=white, fill class=white, text=black, draw=black}
+% Stile UML dei casi d'uso (solo TikZ, nessun pacchetto aggiuntivo)
+\tikzset{
+  uc/.style={ellipse, draw, thick, fill=white, text width=3.9cm, align=center,
+             font=\small, minimum height=1.1cm, inner sep=2pt},
+  assoc/.style={thick},
+  ext/.style={thick, dashed, -{Straight Barb[length=3mm,width=3mm]}},
+  extlab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}
+}
 
+% Attore stilizzato: omino con etichetta sotto
+\newcommand{\attore}[3]{%
+  \begin{scope}[shift={(#2)}, thick]
+    \draw (0,0) circle (0.25);
+    \draw (0,-0.25) -- (0,-1.0);
+    \draw (-0.45,-0.55) -- (0.45,-0.55);
+    \draw (0,-1.0) -- (-0.4,-1.6);
+    \draw (0,-1.0) -- (0.4,-1.6);
+    \node[align=center, font=\small\bfseries, text width=2.2cm] (#1) at (0,-2.25) {#3};
+  \end{scope}
+  \coordinate (#1-c) at ($(#2)+(0,-0.8)$);
+}
+
+\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{document}
-
-\begin{center}
-\begin{adjustbox}{max width=\textwidth, max height=0.95\textheight}
 \begin{tikzpicture}
-    \begin{umlsystem}[x=6.5] {CarLog}
-        % --- utente non registrato ---
-        \umlusecase[name=reg,   x=8, y=0,      width=3.4cm]{Registrarsi}
 
-        % --- utente registrato ---
-        \umlusecase[name=login, x=5, y=-2,     width=3.4cm]{Effettuare il login}
-        \umlusecase[name=veic,  x=5, y=-3.8,   width=3.4cm]{Registrare un veicolo}
-        \umlusecase[name=man,   x=5, y=-5.6,   width=3.4cm]{Registrare una manutenzione}
-        \umlusecase[name=stor,  x=5, y=-7.4,   width=3.4cm]{Consultare lo storico}
-        \umlusecase[name=rif,   x=5, y=-9.2,   width=3.4cm]{Gestire rifornimenti}
-        \umlusecase[name=spese, x=5, y=-11,    width=3.4cm]{Monitorare le spese}
-        \umlusecase[name=scad,  x=5, y=-12.8,  width=3.4cm]{Consultare le scadenze}
+  % ---------- confine del sistema ----------
+  \draw[thick] (3.2,3.5) rectangle (16.0,-32.5);
+  \node[font=\large\bfseries] at (9.6,3.0) {CarLog};
 
-        % --- casi d'uso che estendono ---
-        \umlusecase[name=doc,   x=10.5, y=-5.6,  width=3.4cm]{Salvare documenti e ricevute}
-        \umlusecase[name=filt,  x=10.5, y=-7.4,  width=3.4cm]{Filtrare e ordinare i dati}
-        \umlusecase[name=stat,  x=10.5, y=-11,   width=3.4cm]{Visualizzare le statistiche}
-        \umlusecase[name=prom,  x=10.5, y=-12.8, width=3.4cm]{Impostare promemoria e notifiche}
+  % ---------- casi d'uso: utente non registrato ----------
+  \node[uc] (reg)   at (6,0)    {Registrarsi};
 
-        % --- amministratore ---
-        \umlusecase[name=gutenti, x=5, y=-16.4, width=3.4cm]{Gestire gli utenti}
-        \umlusecase[name=gveic,   x=5, y=-18.2, width=3.4cm]{Gestire i veicoli degli utenti}
-        \umlusecase[name=gcat,    x=5, y=-20,   width=3.4cm]{Gestire le categorie di manutenzione}
-        \umlusecase[name=gscad,   x=5, y=-21.8, width=3.4cm]{Gestire le scadenze}
-        \umlusecase[name=mod,     x=5, y=-23.6, width=3.4cm]{Modificare o eliminare dati}
-    \end{umlsystem}
+  % ---------- casi d'uso: utente registrato ----------
+  \node[uc] (login) at (6,-2.5)  {Effettuare il login};
+  \node[uc] (veic)  at (6,-4.9)  {Registrare un veicolo};
+  \node[uc] (man)   at (6,-7.3)  {Registrare una manutenzione};
+  \node[uc] (stor)  at (6,-9.7)  {Consultare lo storico};
+  \node[uc] (rif)   at (6,-12.1) {Gestire i rifornimenti};
+  \node[uc] (pneu)  at (6,-14.5) {Gestire gli pneumatici};
+  \node[uc] (spese) at (6,-16.9) {Monitorare le spese};
+  \node[uc] (scad)  at (6,-19.3) {Consultare le scadenze};
 
-    % attori
-    \umlactor[x=8, y=2.5]{Utente non registrato}
-    \umlactor[x=0, y=-7.4]{Utente registrato}
-    \umlactor[x=0, y=-20]{Amministratore}
+  % ---------- estensioni ----------
+  \node[uc] (doc)  at (12.8,-7.3)  {Salvare documenti e ricevute};
+  \node[uc] (filt) at (12.8,-9.7)  {Filtrare e ordinare i dati};
+  \node[uc] (stat) at (12.8,-16.9) {Visualizzare le statistiche};
+  \node[uc] (prom) at (12.8,-19.3) {Impostare promemoria e notifiche};
 
-    % utente non registrato
-    \umlassoc{Utente non registrato}{reg}
+  % ---------- casi d'uso: amministratore ----------
+  \node[uc] (gut)  at (6,-22.0) {Gestire gli utenti};
+  \node[uc] (gve)  at (6,-24.2) {Gestire i veicoli degli utenti};
+  \node[uc] (gca)  at (6,-26.4) {Gestire le categorie di manutenzione};
+  \node[uc] (gsc)  at (6,-28.6) {Gestire le scadenze};
+  \node[uc] (mod)  at (6,-30.8) {Modificare o eliminare dati};
 
-    % utente registrato
-    \umlassoc{Utente registrato}{login}
-    \umlassoc{Utente registrato}{veic}
-    \umlassoc{Utente registrato}{man}
-    \umlassoc{Utente registrato}{stor}
-    \umlassoc{Utente registrato}{rif}
-    \umlassoc{Utente registrato}{spese}
-    \umlassoc{Utente registrato}{scad}
+  % ---------- attori ----------
+  \attore{nonreg}{0,0.5}{Utente non registrato}
+  \attore{reg_u}{0,-10.5}{Utente registrato}
+  \attore{adm}{0,-25.0}{Amministratore}
 
-    % amministratore
-    \umlassoc{Amministratore}{login}
-    \umlassoc{Amministratore}{gutenti}
-    \umlassoc{Amministratore}{gveic}
-    \umlassoc{Amministratore}{gcat}
-    \umlassoc{Amministratore}{gscad}
-    \umlassoc{Amministratore}{mod}
+  % ---------- associazioni: utente non registrato ----------
+  \draw[assoc] (nonreg-c) -- (reg.west);
 
-    % estensioni (dal caso che estende verso il caso base)
-    \umlextend{doc}{man}
-    \umlextend{filt}{stor}
-    \umlextend{stat}{spese}
-    \umlextend{prom}{scad}
+  % ---------- associazioni: utente registrato ----------
+  \foreach \u in {login,veic,man,stor,rif,pneu,spese,scad}
+    \draw[assoc] (reg_u-c) -- (\u.west);
+
+  % ---------- associazioni: amministratore ----------
+  \foreach \u in {login,gut,gve,gca,gsc,mod}
+    \draw[assoc] (adm-c) -- (\u.west);
+
+  % ---------- estensioni (dal caso che estende verso il caso base) ----------
+  \draw[ext] (doc.west)  -- node[extlab, above] {$\ll$extend$\gg$} (man.east);
+  \draw[ext] (filt.west) -- node[extlab, above] {$\ll$extend$\gg$} (stor.east);
+  \draw[ext] (stat.west) -- node[extlab, above] {$\ll$extend$\gg$} (spese.east);
+  \draw[ext] (prom.west) -- node[extlab, above] {$\ll$extend$\gg$} (scad.east);
+
 \end{tikzpicture}
-\end{adjustbox}
-\end{center}
-
 \end{document}

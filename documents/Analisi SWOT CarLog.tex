@@ -1,0 +1,89 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,raster}
+\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+
+\definecolor{forza}{RGB}{46,125,50}
+\definecolor{debolezza}{RGB}{239,108,0}
+\definecolor{opportunita}{RGB}{21,101,192}
+\definecolor{minacce}{RGB}{198,40,40}
+
+\newtcolorbox{quadrante}[2]{enhanced, width=\linewidth, height=8.6cm, valign=top, colback=#1!5, colframe=#1, boxrule=1pt,
+  arc=3pt, fonttitle=\bfseries\large, title={#2}, left=6pt, right=6pt,
+  top=4pt, bottom=4pt}
+
+\begin{document}
+
+\begin{center}
+  {\Huge\bfseries Analisi SWOT}\\[4pt]
+  {\Large CarLog --- \emph{La tua auto. Sempre sotto controllo.}}
+\end{center}
+\vspace{0.6em}
+
+L'analisi SWOT individua i fattori interni (punti di forza e di debolezza) ed
+esterni (opportunità e minacce) che influenzano lo sviluppo e il successo di
+CarLog, la web app per la gestione completa dell'automobile.
+
+\vspace{0.8em}
+
+\begin{minipage}[t]{0.485\textwidth}
+\begin{quadrante}{forza}{Punti di forza (Strengths)}
+\begin{itemize}
+  \item Tutte le informazioni del veicolo sono raccolte in un'unica applicazione.
+  \item Possibilità di gestire più veicoli.
+  \item Gestione di manutenzioni, rifornimenti e spese.
+  \item Gestione specifica degli pneumatici.
+  \item Gestione delle scadenze (revisione, assicurazione, bollo) con promemoria e notifiche.
+  \item Possibilità di conservare documenti e ricevute.
+  \item Storico delle manutenzioni effettuate.
+  \item Statistiche per controllare i consumi e le spese.
+  \item Interfaccia semplice e facile da utilizzare.
+\end{itemize}
+\end{quadrante}
+\end{minipage}\hfill\begin{minipage}[t]{0.485\textwidth}
+\begin{quadrante}{debolezza}{Punti di debolezza (Weaknesses)}
+\begin{itemize}
+  \item I dati devono essere inseriti manualmente dall'utente.
+  \item Se l'utente non aggiorna le informazioni, i dati potrebbero non essere precisi.
+  \item Essendo una nuova applicazione, inizialmente sarà poco conosciuta.
+  \item Servono tempo e risorse per svilupparla e mantenerla.
+  \item Alcune funzioni potrebbero richiedere una connessione Internet.
+  \item Bisogna garantire la sicurezza dei dati personali.
+\end{itemize}
+\end{quadrante}
+\end{minipage}
+
+\vspace{8pt}
+
+\begin{minipage}[t]{0.485\textwidth}
+\begin{quadrante}{opportunita}{Opportunità (Opportunities)}
+\begin{itemize}
+  \item Sempre più persone utilizzano applicazioni per organizzare le proprie attività.
+  \item Interesse delle persone nel controllare le spese dell'automobile.
+  \item Possibilità di collaborare con officine e gommisti.
+  \item Possibilità di raggiungere nuovi utenti.
+  \item Possibilità di aggiungere nuove funzionalità in futuro.
+  \item Diffusione di nuove tecnologie che potrebbero migliorare CarLog.
+\end{itemize}
+\end{quadrante}
+\end{minipage}\hfill\begin{minipage}[t]{0.485\textwidth}
+\begin{quadrante}{minacce}{Minacce (Threats)}
+\begin{itemize}
+  \item Gli utenti potrebbero smettere di usare l'app se l'inserimento dei dati risulta troppo oneroso.
+  \item Possibili malfunzionamenti del servizio o perdita di dati.
+  \item Cambiamenti tecnologici che potrebbero rendere alcune funzioni obsolete.
+  \item Problemi legati alla privacy e alla protezione dei dati.
+  \item Costi per mantenere aggiornato il servizio.
+\end{itemize}
+\end{quadrante}
+\end{minipage}
+
+
+\end{document}

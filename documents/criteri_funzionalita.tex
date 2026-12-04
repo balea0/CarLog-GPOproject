@@ -1,0 +1,64 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,array,makecell}
+\usepackage[table]{xcolor}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Huge\bfseries CarLog}\\[4pt]{\Large Criteri di valutazione e funzionalit\`a}
+\end{center}
+\vspace{1em}
+
+\section*{Criteri e pesi}
+Le funzionalit\`a sono valutate con un punteggio da 1 (basso) a 5 (alto) per ciascun criterio. Il punteggio finale \`e la media pesata e determina l'ordine di sviluppo.
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{8.2cm} c}
+\toprule
+Criterio & Significato del punteggio & Peso \\
+\midrule
+Priorit\`a & Quanto la funzionalit\`a \`e importante per l'utente (5 = indispensabile) & 50\% \\
+Tempo di sviluppo & Rapidit\`a di realizzazione (5 = molto veloce, 1 = molto lungo) & 30\% \\
+Ordine funzionalit\`a & Quanto \`e propedeutica alle altre (5 = prerequisito di tutto) & 20\% \\
+\midrule
+\multicolumn{2}{r}{Totale} & 100\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\textbf{Punteggio finale} $= 0{,}5 \cdot \text{Priorit\`a} + 0{,}3 \cdot \text{Tempo di sviluppo} + 0{,}2 \cdot \text{Ordine funzionalit\`a}$
+
+\section*{Matrice delle funzionalit\`a}
+\begin{center}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{c l c c c c}
+\toprule
+\# & Funzionalit\`a & \makecell{Priorit\`a\\[-2pt]{\scriptsize(50\%)}} & \makecell{Tempo\\[-2pt]{\scriptsize(30\%)}} & \makecell{Ordine\\[-2pt]{\scriptsize(20\%)}} & Punteggio \\
+\midrule
+1 & Registrare un veicolo & 5 & 4 & 5 & \textbf{4.70} \\
+2 & Registrare una manutenzione & 5 & 3 & 4 & \textbf{4.20} \\
+3 & Controllare le scadenze & 5 & 3 & 3 & \textbf{4.00} \\
+4 & Consultare lo storico & 4 & 4 & 3 & \textbf{3.80} \\
+5 & Monitorare le spese & 4 & 3 & 3 & \textbf{3.50} \\
+6 & Gestire i rifornimenti & 3 & 4 & 3 & \textbf{3.30} \\
+7 & Impostare promemoria & 4 & 2 & 2 & \textbf{3.00} \\
+8 & Salvare documenti e ricevute & 3 & 2 & 2 & \textbf{2.50} \\
+9 & Visualizzare le statistiche & 3 & 2 & 1 & \textbf{2.30} \\
+10 & Gestire gli pneumatici & 2 & 3 & 2 & \textbf{2.30} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Chi utilizza CarLog}
+\begin{itemize}
+\item Proprietari di auto
+\item Neopatentati
+\item Automobilisti che usano spesso l'auto
+\item Chi vuole tenere sotto controllo le spese
+\item Chi vuole ricordare manutenzioni e scadenze
+\end{itemize}
+\end{document}
